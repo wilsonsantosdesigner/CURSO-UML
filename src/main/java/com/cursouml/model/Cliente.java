@@ -1,6 +1,8 @@
 package com.cursouml.model;
 
 import com.cursouml.model.enums.TipoCliente;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.*;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -16,7 +18,8 @@ import java.util.Set;
 
 @Entity
 @NoArgsConstructor
-@Getter@Setter
+@Getter
+@Setter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Cliente implements Serializable {
 
@@ -27,15 +30,21 @@ public class Cliente implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String nome;
     private String email;
     private String cpfOuCnpj;
     private Integer tipoCliente;
 
+    @OneToMany(mappedBy = "cliente")
     private List<Endereco> enderecos = new ArrayList<>();
 
+    @ElementCollection
+    @CollectionTable(name = "telefone")
     private Set<String> telefones = new HashSet<>();
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "cliente")
+    private List<Pedido> pedidos = new ArrayList<>();
 
     public Cliente(Long id, String nome, String email, String cpfOuCnpj, TipoCliente tipoCliente) {
         this.id = id;
@@ -46,6 +55,12 @@ public class Cliente implements Serializable {
     }
 
     public TipoCliente getTipoCliente() {
-        return TipoCliente.findByCodigo(tipoCliente);
+        return TipoCliente.findByCodigo(this.tipoCliente);
     }
+
+    public void setTipoCliente(TipoCliente tipoCliente) {
+        this.tipoCliente = tipoCliente.getCodigo();
+    }
+
+
 }

@@ -14,7 +14,8 @@ import java.util.List;
 
 @Entity
 @NoArgsConstructor
-@Getter@Setter
+@Getter
+@Setter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Estado implements Serializable {
 
@@ -28,6 +29,7 @@ public class Estado implements Serializable {
 
     private String nome;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "estado")
     private List<Cidade> cidades = new ArrayList<>();
 

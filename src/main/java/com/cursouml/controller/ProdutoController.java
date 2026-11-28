@@ -1,8 +1,7 @@
 package com.cursouml.controller;
 
-import com.cursouml.model.Categoria;
+
 import com.cursouml.model.Produto;
-import com.cursouml.service.CategoriaService;
 import com.cursouml.service.ProdutoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

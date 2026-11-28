@@ -1,13 +1,13 @@
 package com.cursouml.service;
 
-import com.cursouml.exception.ObjectNotFoundException;
-import com.cursouml.model.Categoria;
-import com.cursouml.model.Produto;
-import com.cursouml.repository.ProdutoRepository;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import com.cursouml.exception.ObjectNotFoundException;
+import com.cursouml.model.Produto;
+import com.cursouml.repository.ProdutoRepository;
 
 @Service
 public class ProdutoService {
@@ -28,8 +28,8 @@ public class ProdutoService {
         return produto.get();
     }
 
-    public Produto create(Produto categoria){
-        return repository.save(categoria);
+    public Produto create(Produto produto){
+        return repository.save(produto);
     }
 
     public Produto update(Produto produto){

@@ -6,7 +6,7 @@ import lombok.Getter;
 public enum TipoCliente {
 
     PESSOA_FISICA(1, "Pessoa Física"),
-    PESSOA_JURIDICA(1, "Pessoa Jurídica");
+    PESSOA_JURIDICA(2, "Pessoa Jurídica");
 
     private Integer codigo;
     private String descricao;

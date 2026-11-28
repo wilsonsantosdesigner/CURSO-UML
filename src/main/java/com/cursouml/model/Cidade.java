@@ -9,6 +9,8 @@ import lombok.Setter;
 import java.io.Serial;
 import java.io.Serializable;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @NoArgsConstructor
 @Getter@Setter
